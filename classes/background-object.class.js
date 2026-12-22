@@ -1,6 +1,6 @@
 /** Scrolling background segment rendered as a fixed-size image layer. */
 class BackgroundObject extends DrawableObject {
-    width = 1000;
+    width = 1002;
     height = 480;
 
     /**

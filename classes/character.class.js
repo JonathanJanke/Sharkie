@@ -1,7 +1,7 @@
 /** Controls Sharkie's movement, attacks, damage and animations. */
 class Character extends MovableObject {
-    width = 150;
-    height = 150;
+    width = 200;
+    height = 200;
     x = 100;
     y = 170;
     health = 100;

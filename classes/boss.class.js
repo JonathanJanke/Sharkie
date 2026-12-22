@@ -7,6 +7,7 @@ class Boss extends Enemy {
     health = 120;
     damage = 15;
     engaged = false;
+    activated = false;
     biting = false;
     lastAttack = 0;
     offset = { top: 140, right: 30, bottom: 72, left: 42 };
@@ -37,27 +38,29 @@ class Boss extends Enemy {
     }
 
     /**
-     * Chases the character throughout the entire level.
+     * Chases the character after the boss has entered the visible area.
      * @param {number} elapsed Seconds since the previous frame.
      * @param {Character} character Target character.
      * @returns {void}
      */
     update(elapsed, character) {
         if (this.isDead()) return this.updateDeath(elapsed);
-        this.followCharacter(elapsed, character);
+        if (this.activated) this.followCharacter(elapsed, character);
         this.updateAnimation(elapsed);
     }
 
     /**
-     * Activates combat only while the boss overlaps the visible viewport.
+     * Activates combat when the boss first overlaps the visible viewport.
      * @param {number} viewportLeft Left world coordinate of the camera.
      * @param {number} viewportWidth Visible world width.
      * @returns {boolean} Whether the boss can currently take damage.
      */
     updateCombatState(viewportLeft, viewportWidth) {
         this.getRealFrame();
-        this.engaged = this.rX + this.rW > viewportLeft &&
+        const visible = this.rX + this.rW > viewportLeft &&
             this.rX < viewportLeft + viewportWidth;
+        if (visible) this.activated = true;
+        this.engaged = this.activated;
         return this.engaged;
     }
 
@@ -68,12 +71,18 @@ class Boss extends Enemy {
      * @returns {void}
      */
     followCharacter(elapsed, character) {
-        const horizontal = character.x - this.x;
-        const vertical = character.y - this.y;
+        character.getRealFrame();
+        this.getRealFrame();
+        const targetX = character.rX + character.rW / 2;
+        const targetY = character.rY + character.rH / 2;
+        const centerX = this.rX + this.rW / 2;
+        const centerY = this.rY + this.rH / 2;
+        const horizontal = targetX - centerX;
+        const vertical = targetY - centerY;
         this.oppositeDirection = horizontal > 0;
         this.x += Math.sign(horizontal) * Math.min(Math.abs(horizontal), 95 * elapsed);
         this.y += Math.sign(vertical) * Math.min(Math.abs(vertical), 45 * elapsed);
-        this.y = Math.max(-20, Math.min(90, this.y));
+        this.y = Math.max(-200, Math.min(180, this.y));
     }
 
     /**

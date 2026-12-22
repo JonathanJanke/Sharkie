@@ -145,15 +145,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .secondary-button:hover { background: #0e91c2; transform: translateY(-1px); }
 .is-hidden { display: none; }
 
-.mobile-controls {
-    position: absolute;
-    inset: auto 18px 16px;
-    display: none;
-    justify-content: space-between;
-    pointer-events: none;
-}
-
-.game-stage:not(.is-playing) .mobile-controls { display: none; }
+.mobile-controls { display: none; }
 
 .control-pad {
     display: grid;
@@ -188,7 +180,9 @@ canvas { display: block; width: 100%; height: 100%; }
 
 .info-dialog {
     width: min(92vw, 600px);
+    max-height: min(90dvh, 720px);
     padding: 38px;
+    overflow-y: auto;
     color: var(--ink);
     border: 2px solid #66d9d0;
     border-radius: 22px;
@@ -197,15 +191,56 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 
 .info-dialog::backdrop { background: #00111cce; backdrop-filter: blur(7px); }
-.info-dialog p { font: 600 1rem/1.55 system-ui, sans-serif; }
+.info-dialog p { font: 600 1.08rem/1.6 system-ui, sans-serif; }
 .dialog-close { position: absolute; top: 12px; right: 12px; border: 0; color: white; background: transparent; font-size: 2rem; }
-.instructions-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; }
-kbd { padding: 5px 8px; border-radius: 6px; color: #153442; background: white; box-shadow: 0 2px 0 #a8c6d0; }
+.instructions-grid {
+    display: grid;
+    grid-template-columns: minmax(160px, .9fr) minmax(0, 1.1fr);
+    gap: 12px 18px;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 1.08rem;
+}
+.instructions-grid strong { line-height: 1.35; }
+kbd {
+    display: inline-block;
+    min-width: 52px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #153442;
+    background: white;
+    box-shadow: 0 3px 0 #a8c6d0;
+    font: 800 1.05rem/1 system-ui, sans-serif;
+    text-align: center;
+}
 .dialog-tip { color: var(--muted); }
 .orientation-lock { display: none; }
 
 @media (pointer: coarse), (max-width: 900px) {
-    .game-stage.is-playing .mobile-controls { display: flex; }
+    .game-shell.is-playing {
+        width: min(100vw, calc((100dvh - 56px) * 1.5 + 326px));
+    }
+    .play-layout {
+        display: grid;
+        grid-template-columns: 0 minmax(0, 1fr) 0;
+        align-items: center;
+        gap: 0;
+    }
+    .play-layout.is-playing { grid-template-columns: 138px minmax(0, 1fr) 164px; gap: 8px; }
+    .game-stage { grid-column: 2; min-width: 0; }
+    .play-layout.is-playing .mobile-controls { display: contents; }
+    .control-pad, .attack-pad { display: none; }
+    .play-layout.is-playing .control-pad {
+        display: grid;
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .play-layout.is-playing .attack-pad {
+        display: flex;
+        grid-column: 3;
+        grid-row: 1;
+    }
+    .mobile-controls { pointer-events: none; }
     .footer { display: none; }
     .game-shell { padding: 6px; }
     .toolbar { margin: 0 4px 6px; }
@@ -218,6 +253,41 @@ kbd { padding: 5px 8px; border-radius: 6px; color: #153442; background: white; b
     .icon-button { width: 34px; height: 34px; }
     .toolbar { margin-bottom: 5px; }
     .game-shell { width: min(100vw, calc((100vh - 50px) * 1.5)); }
+}
+
+.game-shell:fullscreen {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    padding: 10px;
+    background: #021b2d;
+}
+
+.game-shell:fullscreen .toolbar, .game-shell:fullscreen .footer { width: 100%; }
+
+.game-shell:fullscreen .play-layout {
+    display: flex;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-shell:fullscreen .game-stage {
+    width: min(calc((100dvh - 110px) * 1.5), calc(100vw - 20px));
+    height: auto;
+    max-height: 100%;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+    .game-shell:fullscreen .play-layout {
+        display: grid;
+        grid-template-columns: 138px minmax(0, 1fr) 164px;
+    }
+    .game-shell:fullscreen .game-stage {
+        width: min(calc((100dvh - 62px) * 1.5), calc(100vw - 326px));
+    }
 }
 
 @media (orientation: portrait) and (max-width: 900px) {

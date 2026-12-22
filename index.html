@@ -41,30 +41,7 @@
             </nav>
         </header>
 
-        <section class="game-stage" aria-label="Sharkie Spiel">
-            <canvas id="canvas" width="720" height="480" aria-label="Sharkie Spielbereich"></canvas>
-
-            <section class="screen start-screen" id="start-screen">
-                <p class="eyebrow">Ein Unterwasser-Abenteuer</p>
-                <h1>Sharkie</h1>
-                <p class="intro">Rette den Ozean vor dem mächtigen Wal. Sammle Energie, weiche Quallen und Kugelfischen
-                    aus und besiege den Endboss.</p>
-                <div class="screen-actions">
-                    <button class="primary-button" id="start-button" type="button">Spiel starten</button>
-                    <button class="secondary-button" id="instructions-button" type="button">Wie wird gespielt?</button>
-                </div>
-            </section>
-
-            <section class="screen end-screen is-hidden" id="end-screen" aria-live="polite">
-                <p class="eyebrow" id="end-eyebrow">Abenteuer beendet</p>
-                <h2 id="end-title">Gut gespielt!</h2>
-                <p id="end-message"></p>
-                <div class="screen-actions">
-                    <button class="primary-button" id="restart-button" type="button">Noch einmal</button>
-                    <button class="secondary-button" id="home-button" type="button">Zum Start</button>
-                </div>
-            </section>
-
+        <section class="play-layout">
             <div class="mobile-controls" id="mobile-controls" aria-label="Touch-Steuerung">
                 <div class="control-pad">
                     <button class="touch-button up" data-control="UP" type="button" aria-label="Nach oben">▲</button>
@@ -84,6 +61,33 @@
                         aria-label="Schwanzflosse">✦</button>
                 </div>
             </div>
+
+            <section class="game-stage" aria-label="Sharkie Spiel">
+                <canvas id="canvas" width="720" height="480" aria-label="Sharkie Spielbereich"></canvas>
+
+                <section class="screen start-screen" id="start-screen">
+                    <p class="eyebrow">Ein Unterwasser-Abenteuer</p>
+                    <h1>Sharkie</h1>
+                    <p class="intro">Rette den Ozean vor dem mächtigen Wal. Sammle Energie, weiche Quallen und
+                        Kugelfischen aus und besiege den Endboss.</p>
+                    <div class="screen-actions">
+                        <button class="primary-button" id="start-button" type="button">Spiel starten</button>
+                        <button class="secondary-button" id="instructions-button" type="button">
+                            Wie wird gespielt?
+                        </button>
+                    </div>
+                </section>
+
+                <section class="screen end-screen is-hidden" id="end-screen" aria-live="polite">
+                    <p class="eyebrow" id="end-eyebrow">Abenteuer beendet</p>
+                    <h2 id="end-title">Gut gespielt!</h2>
+                    <p id="end-message"></p>
+                    <div class="screen-actions">
+                        <button class="primary-button" id="restart-button" type="button">Noch einmal</button>
+                        <button class="secondary-button" id="home-button" type="button">Zum Start</button>
+                    </div>
+                </section>
+            </section>
         </section>
 
         <footer class="footer">
@@ -105,10 +109,10 @@
         <p>Der Wal bedroht den Ozean. Schwimme nach rechts, sammle Münzen und grüne Blubberblasen und halte Sharkie mit
             Lebensenergie fit.</p>
         <div class="instructions-grid">
-            <span><kbd>W A S D</kbd></span><strong>Schwimmen</strong>
-            <span><kbd>Q</kbd></span><strong>Blubberblase</strong>
-            <span><kbd>E</kbd></span><strong>Giftblase (Boss)</strong>
-            <span><kbd>Leertaste</kbd></span><strong>Schwanzflossen-Schlag</strong>
+            <span><kbd>W A S D</kbd></span>Schwimmen
+            <span><kbd>Q</kbd></span>Blubberblase
+            <span><kbd>E</kbd></span>Giftblase
+            <span><kbd>Leertaste</kbd></span>Schwanzflossen-Schlag
         </div>
         <p class="dialog-tip">Der Schwanzflossen-Schlag besiegt nahe Gegner. Giftblasen werden aus den grünen Flaschen
             erzeugt und richten am Wal besonders großen Schaden an.</p>

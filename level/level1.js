@@ -29,26 +29,26 @@ function createEnemies() {
  */
 function createBackground() {
     const objects = [];
-    for (let segment = 0; segment < 7; segment += 1) {
-        const variant = segment % 2 === 0 ? 'D1' : 'D2';
-        objects.push(...createBackgroundSegment(segment * 1000, variant));
+    const layers = ['5. Water', '3.Fondo 1', '2. Floor'];
+    for (const layer of layers) {
+        for (let segment = 0; segment < 7; segment += 1) {
+            const variant = segment % 2 === 0 ? 'D1' : 'D2';
+            objects.push(createBackgroundLayer(layer, segment * 1000, variant));
+        }
     }
     return objects;
 }
 
 /**
- * Adds one water, reef and floor layer at the exact segment width.
+ * Creates one background layer at the given segment position.
+ * @param {string} layer Background layer folder.
  * @param {number} x Horizontal segment position.
  * @param {string} variant Light-background filename variant.
- * @returns {BackgroundObject[]} Three layers for one segment.
+ * @returns {BackgroundObject} One image segment.
  */
-function createBackgroundSegment(x, variant) {
+function createBackgroundLayer(layer, x, variant) {
     const root = './assets/img/3. Background/Layers';
-    return [
-        new BackgroundObject(`${root}/5. Water/${variant}.png`, x),
-        new BackgroundObject(`${root}/3.Fondo 1/${variant}.png`, x),
-        new BackgroundObject(`${root}/2. Floor/${variant}.png`, x)
-    ];
+    return new BackgroundObject(`${root}/${layer}/${variant}.png`, x);
 }
 
 /**

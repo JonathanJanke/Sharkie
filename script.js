@@ -46,7 +46,9 @@ function startGame() {
     world?.stop();
     keyboard = new Keyboard();
     audioManager.start();
+    document.querySelector('.game-shell').classList.add('is-playing');
     document.querySelector('.game-stage').classList.add('is-playing');
+    document.querySelector('.play-layout').classList.add('is-playing');
     document.getElementById('start-screen').classList.add('is-hidden');
     document.getElementById('end-screen').classList.add('is-hidden');
     world = new World(document.getElementById('canvas'), keyboard, audioManager, endGame);
@@ -59,7 +61,9 @@ function startGame() {
  */
 function endGame(won) {
     audioManager.effect(won ? 'win' : 'lose');
+    document.querySelector('.game-shell').classList.remove('is-playing');
     document.querySelector('.game-stage').classList.remove('is-playing');
+    document.querySelector('.play-layout').classList.remove('is-playing');
     document.getElementById('end-eyebrow').textContent = won ? 'Mission erfüllt' : 'Abenteuer beendet';
     document.getElementById('end-title').textContent = won ? 'Ozean gerettet!' : 'Noch ein Versuch?';
     document.getElementById('end-message').textContent = won
@@ -75,7 +79,9 @@ function endGame(won) {
 function showHome() {
     world?.stop();
     audioManager.stopMusic();
+    document.querySelector('.game-shell').classList.remove('is-playing');
     document.querySelector('.game-stage').classList.remove('is-playing');
+    document.querySelector('.play-layout').classList.remove('is-playing');
     document.getElementById('end-screen').classList.add('is-hidden');
     document.getElementById('start-screen').classList.remove('is-hidden');
 }
