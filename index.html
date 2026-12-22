@@ -1,35 +1,115 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sharkie</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#052f4c">
+    <title>Sharkie - Unterwasser-Abenteuer</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
-    <script src="./models/drawable-objects.class.js"></script>
-    <script src="./models/movable-objects.class.js"></script>
-    <script src="./models/character.class.js"></script>
-    <script src="./models/enemy.class.js"></script>
-    <script src="./models/status-bar.class.js"></script>
-    <script src="./models/poison-bar.class.js"></script>
-    <script src="./models/projectile-enhanced.class.js"></script>
-    <script src="./models/world.class.js"></script>
-    <script src="./models/background-object.class.js"></script>
-    <script src="./models/keyboard.class.js"></script>
-    <script src="./models/level.class.js"></script>
-    <script src="./models/coin.class.js"></script>
-    <script src="./models/poison.class.js"></script>
-    <script src="./models/boss.class.js"></script>
-    <script src="./models/projectile.class.js"></script>
-    <script src="./level/level1.js"></script>
-    <script src="game.js"></script>
+    <script defer src="classes/drawable-objects.class.js"></script>
+    <script defer src="classes/movable-objects.class.js"></script>
+    <script defer src="classes/keyboard.class.js"></script>
+    <script defer src="classes/audio-manager.class.js"></script>
+    <script defer src="classes/character.class.js"></script>
+    <script defer src="classes/enemy.class.js"></script>
+    <script defer src="classes/boss.class.js"></script>
+    <script defer src="classes/projectile.class.js"></script>
+    <script defer src="classes/projectile-enhanced.class.js"></script>
+    <script defer src="classes/background-object.class.js"></script>
+    <script defer src="classes/level.class.js"></script>
+    <script defer src="classes/coin.class.js"></script>
+    <script defer src="classes/poison.class.js"></script>
+    <script defer src="level/level1.js"></script>
+    <script defer src="classes/world.class.js"></script>
+    <script defer src="script.js"></script>
 </head>
+<body>
+    <main class="game-shell" id="game-shell">
+        <header class="toolbar">
+            <a class="brand" href="index.html" aria-label="Sharkie Startseite">
+                <span class="brand-mark">S</span>
+                <span>Sharkie</span>
+            </a>
+            <nav class="toolbar-actions" aria-label="Spielaktionen">
+                <button class="icon-button" id="help-button" type="button" aria-label="Spielanleitung öffnen">?</button>
+                <button class="icon-button" id="mute-button" type="button" aria-label="Ton stummschalten">♪</button>
+                <button class="icon-button fullscreen-button" id="fullscreen-button" type="button" aria-label="Vollbild öffnen">⛶</button>
+            </nav>
+        </header>
 
-<body onload="init()">
-    <h1>Sharkie</h1>
-    <canvas id="canvas" width="720" height="480">
+        <section class="game-stage" aria-label="Sharkie Spiel">
+            <canvas id="canvas" width="720" height="480" aria-label="Sharkie Spielbereich"></canvas>
 
-    </canvas>
+            <section class="screen start-screen" id="start-screen">
+                <p class="eyebrow">Ein Unterwasser-Abenteuer</p>
+                <h1>Sharkie</h1>
+                <p class="intro">Rette den Ozean vor dem mächtigen Wal. Sammle Energie, weiche Quallen und Kugelfischen aus und besiege den Endboss.</p>
+                <div class="screen-actions">
+                    <button class="primary-button" id="start-button" type="button">Spiel starten</button>
+                    <button class="secondary-button" id="instructions-button" type="button">Wie wird gespielt?</button>
+                </div>
+            </section>
+
+            <section class="screen end-screen is-hidden" id="end-screen" aria-live="polite">
+                <p class="eyebrow" id="end-eyebrow">Abenteuer beendet</p>
+                <h2 id="end-title">Gut gespielt!</h2>
+                <p id="end-message"></p>
+                <div class="screen-actions">
+                    <button class="primary-button" id="restart-button" type="button">Noch einmal</button>
+                    <button class="secondary-button" id="home-button" type="button">Zum Start</button>
+                </div>
+            </section>
+
+            <div class="mobile-controls" id="mobile-controls" aria-label="Touch-Steuerung">
+                <div class="control-pad">
+                    <button class="touch-button up" data-control="UP" type="button" aria-label="Nach oben">▲</button>
+                    <button class="touch-button left" data-control="LEFT" type="button" aria-label="Nach links">◀</button>
+                    <button class="touch-button down" data-control="DOWN" type="button" aria-label="Nach unten">▼</button>
+                    <button class="touch-button right" data-control="RIGHT" type="button" aria-label="Nach rechts">▶</button>
+                </div>
+                <div class="attack-pad">
+                    <button class="touch-button action bubble" data-control="Q" type="button" aria-label="Blubberblase">○</button>
+                    <button class="touch-button action poison" data-control="E" type="button" aria-label="Giftblase">●</button>
+                    <button class="touch-button action fin" data-control="SPACE" type="button" aria-label="Schwanzflosse">✦</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <button class="text-button" id="imprint-button" type="button">Impressum & Hinweise</button>
+            <span>Sharkie · Developer Akademie Projekt</span>
+        </footer>
+    </main>
+
+    <div class="orientation-lock" role="status">
+        <span class="rotate-icon" aria-hidden="true">↻</span>
+        <h2>Dreh dein Gerät</h2>
+        <p>Sharkie spielt sich am besten im Querformat.</p>
+    </div>
+
+    <dialog class="info-dialog" id="help-dialog">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Dialog schließen">×</button>
+        <p class="eyebrow">Die Mission</p>
+        <h2>So steuerst du Sharkie</h2>
+        <p>Der Wal bedroht den Ozean. Schwimme nach rechts, sammle Münzen und grüne Blubberblasen und halte Sharkie mit Lebensenergie fit.</p>
+        <div class="instructions-grid">
+            <span><kbd>W A S D</kbd></span><strong>Schwimmen</strong>
+            <span><kbd>Q</kbd></span><strong>Blubberblase</strong>
+            <span><kbd>E</kbd></span><strong>Giftblase (Boss)</strong>
+            <span><kbd>Leertaste</kbd></span><strong>Schwanzflossen-Schlag</strong>
+        </div>
+        <p class="dialog-tip">Der Schwanzflossen-Schlag besiegt nahe Gegner. Giftblasen werden aus den grünen Flaschen erzeugt und richten am Wal besonders großen Schaden an.</p>
+    </dialog>
+
+    <dialog class="info-dialog" id="imprint-dialog">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Dialog schließen">×</button>
+        <p class="eyebrow">Projektinformation</p>
+        <h2>Impressum & Hinweise</h2>
+        <p><strong>Anbieter:</strong> Jonathan Janke.</p>
+        <p><strong>Art des Projekts:</strong> Nicht-kommerzielles Sharkie-Übungsprojekt der Developer Akademie.</p>
+        <p><strong>Kontakt und Anschrift:</strong> Nicht angegeben.</p>
+        <p>Grafiken und Schriftarten stammen aus dem bereitgestellten Sharkie-Projektmaterial. Das Spiel verfolgt keinen kommerziellen Zweck.</p>
+    </dialog>
 </body>
-
 </html>
