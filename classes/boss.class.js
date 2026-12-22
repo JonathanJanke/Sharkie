@@ -1,3 +1,4 @@
+/** Final whale boss with movement, attack and damage states. */
 class Boss extends Enemy {
     width = 340;
     height = 400;
@@ -27,12 +28,20 @@ class Boss extends Enemy {
         this.animationSets().forEach((images) => this.loadImgs(images));
     }
 
-    /** Returns every boss animation sequence. */
+    /**
+     * Returns every boss animation sequence.
+     * @returns {string[][]} Boss animation sets.
+     */
     animationSets() {
         return [this.SWIM_IMGS, this.HURT_IMGS, this.ATTACK_IMGS, this.DEAD_IMGS];
     }
 
-    /** Chases the character throughout the entire level. */
+    /**
+     * Chases the character throughout the entire level.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @param {Character} character Target character.
+     * @returns {void}
+     */
     update(elapsed, character) {
         if (this.isDead()) return this.updateDeath(elapsed);
         this.engaged = true;
@@ -40,7 +49,12 @@ class Boss extends Enemy {
         this.updateAnimation(elapsed);
     }
 
-    /** Moves toward Sharkie at the boss' slower speed. */
+    /**
+     * Moves toward Sharkie at the boss' slower speed.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @param {Character} character Target character.
+     * @returns {void}
+     */
     followCharacter(elapsed, character) {
         const horizontal = character.x - this.x;
         const vertical = character.y - this.y;
@@ -50,20 +64,30 @@ class Boss extends Enemy {
         this.y = Math.max(-20, Math.min(90, this.y));
     }
 
-    /** Selects attack, hurt and floating frames. */
+    /**
+     * Selects attack, hurt and floating frames.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @returns {void}
+     */
     updateAnimation(elapsed) {
         if (this.biting) this.playAnimation(this.ATTACK_IMGS, elapsed, 12);
         else if (this.isHurt()) this.playAnimation(this.HURT_IMGS, elapsed, 10);
         else this.playAnimation(this.SWIM_IMGS, elapsed, 8);
     }
 
-    /** Marks a short bite animation after successful contact. */
+    /**
+     * Marks a short bite animation after successful contact.
+     * @returns {void}
+     */
     markAttack() {
         this.biting = true;
         this.lastAttack = performance.now();
     }
 
-    /** Returns whether the regular bite cooldown has elapsed. */
+    /**
+     * Checks whether the regular bite cooldown has elapsed.
+     * @returns {boolean} Whether another bite is allowed.
+     */
     canAttack() {
         this.biting = performance.now() - this.lastAttack < 450;
         return performance.now() - this.lastAttack > 1050;

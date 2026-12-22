@@ -10,7 +10,10 @@ const KEY_MAP = {
     q: 'Q', Q: 'Q', e: 'E', E: 'E', ' ': 'SPACE'
 };
 
-/** Initializes the complete page after deferred scripts are ready. */
+/**
+ * Initializes the complete page after deferred scripts are ready.
+ * @returns {void}
+ */
 function init() {
     bindButtons();
     bindKeyboard();
@@ -20,7 +23,10 @@ function init() {
     window.addEventListener('blur', () => keyboard.reset());
 }
 
-/** Connects all static buttons to their game actions. */
+/**
+ * Connects all static buttons to their game actions.
+ * @returns {void}
+ */
 function bindButtons() {
     document.getElementById('start-button').addEventListener('click', startGame);
     document.getElementById('restart-button').addEventListener('click', startGame);
@@ -32,7 +38,10 @@ function bindButtons() {
     document.getElementById('fullscreen-button').addEventListener('click', toggleFullscreen);
 }
 
-/** Starts a clean run and hides the overlay screens. */
+/**
+ * Starts a clean run and hides the overlay screens.
+ * @returns {void}
+ */
 function startGame() {
     world?.stop();
     keyboard = new Keyboard();
@@ -43,7 +52,11 @@ function startGame() {
     world = new World(document.getElementById('canvas'), keyboard, audioManager, endGame);
 }
 
-/** Shows win or loss state without reloading the page. */
+/**
+ * Shows win or loss state without reloading the page.
+ * @param {boolean} won Whether Sharkie defeated the boss.
+ * @returns {void}
+ */
 function endGame(won) {
     audioManager.effect(won ? 'win' : 'lose');
     document.querySelector('.game-stage').classList.remove('is-playing');
@@ -55,7 +68,10 @@ function endGame(won) {
     document.getElementById('end-screen').classList.remove('is-hidden');
 }
 
-/** Stops the run and returns to the landing screen. */
+/**
+ * Stops the run and returns to the landing screen.
+ * @returns {void}
+ */
 function showHome() {
     world?.stop();
     audioManager.stopMusic();
@@ -64,13 +80,21 @@ function showHome() {
     document.getElementById('start-screen').classList.remove('is-hidden');
 }
 
-/** Maps both WASD and arrow controls to the keyboard model. */
+/**
+ * Maps keyboard controls to the keyboard model.
+ * @returns {void}
+ */
 function bindKeyboard() {
     document.addEventListener('keydown', (event) => setKey(event, true));
     document.addEventListener('keyup', (event) => setKey(event, false));
 }
 
-/** Updates a mapped control and prevents scrolling during play. */
+/**
+ * Updates a mapped control and prevents scrolling during play.
+ * @param {KeyboardEvent} event Keyboard event to process.
+ * @param {boolean} pressed Whether the mapped control is pressed.
+ * @returns {void}
+ */
 function setKey(event, pressed) {
     const control = KEY_MAP[event.key];
     if (!control || !world?.running) return;
@@ -78,7 +102,10 @@ function setKey(event, pressed) {
     keyboard[control] = pressed;
 }
 
-/** Adds press-and-hold behavior to mobile buttons. */
+/**
+ * Adds press-and-hold behavior to mobile buttons.
+ * @returns {void}
+ */
 function bindTouchControls() {
     document.querySelectorAll('[data-control]').forEach((button) => {
         const control = button.dataset.control;
@@ -92,26 +119,40 @@ function bindTouchControls() {
         (event) => event.preventDefault());
 }
 
-/** Captures one mobile control until the pointer is released. */
+/**
+ * Captures one mobile control until the pointer is released.
+ * @param {PointerEvent} event Touch or pointer event.
+ * @param {string} control Keyboard-model control name.
+ * @returns {void}
+ */
 function pressTouch(event, control) {
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     keyboard[control] = true;
 }
 
-/** Opens the instructions and pauses a running world. */
+/**
+ * Opens the instructions and pauses a running world.
+ * @returns {void}
+ */
 function openHelp() {
     world?.pause();
     document.getElementById('help-dialog').showModal();
 }
 
-/** Opens the anonymized legal information page. */
+/**
+ * Opens the project legal information page.
+ * @returns {void}
+ */
 function openImprint() {
     world?.pause();
     document.getElementById('imprint-dialog').showModal();
 }
 
-/** Enables close buttons and backdrop clicks for all dialogs. */
+/**
+ * Enables close buttons and backdrop clicks for all dialogs.
+ * @returns {void}
+ */
 function bindDialogs() {
     document.querySelectorAll('dialog').forEach((dialog) => {
         dialog.querySelector('[data-close-dialog]').addEventListener('click',
@@ -123,13 +164,19 @@ function bindDialogs() {
     });
 }
 
-/** Toggles global Web Audio and its persistent button state. */
+/**
+ * Toggles global Web Audio and its persistent button state.
+ * @returns {void}
+ */
 function toggleMute() {
     audioManager.toggleMute();
     updateMuteButton();
 }
 
-/** Mirrors the mute setting in the icon and accessibility label. */
+/**
+ * Mirrors the mute setting in the icon and accessibility label.
+ * @returns {void}
+ */
 function updateMuteButton() {
     const button = document.getElementById('mute-button');
     button.textContent = audioManager.muted ? '×♪' : '♪';
@@ -138,7 +185,10 @@ function updateMuteButton() {
     button.setAttribute('aria-label', audioManager.muted ? 'Ton einschalten' : 'Ton stummschalten');
 }
 
-/** Toggles browser fullscreen for the complete game shell. */
+/**
+ * Toggles browser fullscreen for the complete game shell.
+ * @returns {void}
+ */
 function toggleFullscreen() {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.getElementById('game-shell').requestFullscreen();

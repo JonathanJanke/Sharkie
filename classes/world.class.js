@@ -1,3 +1,4 @@
+/** Coordinates one complete game run, including updates, collisions and drawing. */
 class World {
     cameraX = 0;
     projectiles = [];
@@ -8,7 +9,13 @@ class World {
     paused = false;
     finished = false;
 
-    /** Builds a fresh world without relying on page reloads. */
+    /**
+     * Builds a fresh world without relying on page reloads.
+     * @param {HTMLCanvasElement} canvas Game canvas.
+     * @param {Keyboard} keyboard Shared input state.
+     * @param {AudioManager} audio Shared audio manager.
+     * @param {(won: boolean) => void} onFinish Completion callback.
+     */
     constructor(canvas, keyboard, audio, onFinish) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
@@ -22,7 +29,11 @@ class World {
         this.frameId = requestAnimationFrame(this.loop);
     }
 
-    /** Runs the update-and-render loop at any display refresh rate. */
+    /**
+     * Runs the update-and-render loop at any display refresh rate.
+     * @param {DOMHighResTimeStamp} timestamp Frame timestamp.
+     * @returns {void}
+     */
     loop(timestamp) {
         if (!this.running) return;
         if (this.paused) return;
@@ -33,7 +44,11 @@ class World {
         this.frameId = requestAnimationFrame(this.loop);
     }
 
-    /** Updates all dynamic systems once per frame. */
+    /**
+     * Updates all dynamic systems once per frame.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @returns {void}
+     */
     update(elapsed) {
         this.character.update(elapsed, this.keyboard);
         this.level.enemies.forEach((enemy) => enemy.update(elapsed, this.character));
@@ -46,13 +61,19 @@ class World {
         this.updateCamera();
     }
 
-    /** Returns whether a movement key is currently active. */
+    /**
+     * Checks whether a movement key is currently active.
+     * @returns {boolean} True while Sharkie is moving.
+     */
     keyboardIsMoving() {
         return this.keyboard.LEFT || this.keyboard.RIGHT ||
             this.keyboard.UP || this.keyboard.DOWN;
     }
 
-    /** Converts active attack controls into rate-limited actions. */
+    /**
+     * Converts active attack controls into rate-limited actions.
+     * @returns {void}
+     */
     handleActions() {
         if (this.character.isDead()) return;
         if (this.keyboard.Q) this.shoot(false);
@@ -60,7 +81,11 @@ class World {
         if (this.keyboard.SPACE) this.finAttack();
     }
 
-    /** Fires either a regular or poison bubble. */
+    /**
+     * Fires either a regular or poison bubble.
+     * @param {boolean} poisoned Whether to fire a poison bubble.
+     * @returns {void}
+     */
     shoot(poisoned) {
         const cooldown = poisoned ? 750 : 380;
         if (performance.now() - this.lastShot < cooldown) return;
@@ -72,7 +97,11 @@ class World {
         this.audio.effect('shoot');
     }
 
-    /** Spawns a projectile matching Sharkie's facing direction. */
+    /**
+     * Spawns a projectile matching Sharkie's facing direction.
+     * @param {boolean} poisoned Whether to create a poison bubble.
+     * @returns {void}
+     */
     spawnProjectile(poisoned) {
         const direction = this.character.oppositeDirection ? -1 : 1;
         const x = this.character.x + (direction > 0 ? 120 : -10);
@@ -80,7 +109,10 @@ class World {
         this.projectiles.push(new ProjectileType(x, this.character.y + 66, direction));
     }
 
-    /** Performs a close-range tail attack. */
+    /**
+     * Performs a close-range tail attack.
+     * @returns {void}
+     */
     finAttack() {
         if (performance.now() - this.lastFin < 650) return;
         this.lastFin = performance.now();
@@ -91,14 +123,22 @@ class World {
             .forEach((enemy) => enemy.hit(40));
     }
 
-    /** Updates projectiles and resolves their first valid enemy contact. */
+    /**
+     * Updates projectiles and resolves their first valid enemy contact.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @returns {void}
+     */
     updateProjectiles(elapsed) {
         this.projectiles.forEach((projectile) => projectile.update(elapsed));
         this.projectiles.forEach((projectile) => this.checkProjectileHit(projectile));
         this.projectiles = this.projectiles.filter((projectile) => projectile.active);
     }
 
-    /** Resolves one projectile against all living enemies. */
+    /**
+     * Resolves one projectile against all living enemies.
+     * @param {Projectile} projectile Projectile to test.
+     * @returns {void}
+     */
     checkProjectileHit(projectile) {
         if (!projectile.active) return;
         const enemy = this.level.enemies.find((target) =>
@@ -109,7 +149,10 @@ class World {
         this.audio.effect('hit');
     }
 
-    /** Resolves damage and collectible collisions. */
+    /**
+     * Resolves damage and collectible collisions.
+     * @returns {void}
+     */
     checkCollisions() {
         if (!this.character.isDead()) this.checkEnemyDamage();
         this.level.coins = this.level.coins.filter((coin) => !this.collectCoin(coin));
@@ -118,7 +161,10 @@ class World {
             !enemy.removeAfterDeath || enemy instanceof Boss);
     }
 
-    /** Damages Sharkie at most once per hurt interval. */
+    /**
+     * Damages Sharkie at most once per hurt interval.
+     * @returns {void}
+     */
     checkEnemyDamage() {
         if (this.character.isHurt()) return;
         const enemy = this.level.enemies.find((target) =>
@@ -130,7 +176,11 @@ class World {
         this.audio.effect('hit');
     }
 
-    /** Collects a coin and restores health. */
+    /**
+     * Collects a coin when it overlaps Sharkie.
+     * @param {Coin} coin Candidate collectible.
+     * @returns {boolean} Whether the coin was collected.
+     */
     collectCoin(coin) {
         if (!coin.isColliding(this.character)) return false;
         this.character.collectCoin();
@@ -138,7 +188,11 @@ class World {
         return true;
     }
 
-    /** Collects a poison bottle until ammunition is full. */
+    /**
+     * Collects a poison bottle until ammunition is full.
+     * @param {Poison} poison Candidate collectible.
+     * @returns {boolean} Whether the bottle was collected.
+     */
     collectPoison(poison) {
         if (!poison.isColliding(this.character) || this.character.poisonCollected >= 5) return false;
         this.character.collectPoison();
@@ -146,12 +200,18 @@ class World {
         return true;
     }
 
-    /** Keeps Sharkie near the left third of the viewport. */
+    /**
+     * Keeps Sharkie near the left third of the viewport.
+     * @returns {void}
+     */
     updateCamera() {
         this.cameraX = Math.max(-5580, Math.min(0, -this.character.x + 100));
     }
 
-    /** Ends only once after the terminal animation is visible. */
+    /**
+     * Ends only once after the terminal animation is visible.
+     * @returns {void}
+     */
     checkEndState() {
         if (this.finished) return;
         const boss = this.level.enemies.find((enemy) => enemy instanceof Boss);
@@ -159,27 +219,40 @@ class World {
         else if (boss?.isDead() && boss.deathTime > 0.65) this.finish(true);
     }
 
-    /** Stops the loop and reports the result to the page controller. */
+    /**
+     * Stops the loop and reports the result to the page controller.
+     * @param {boolean} won Whether Sharkie won.
+     * @returns {void}
+     */
     finish(won) {
         this.finished = true;
         this.running = false;
         this.onFinish(won);
     }
 
-    /** Cancels a world when returning home or restarting. */
+    /**
+     * Cancels a world when returning home or restarting.
+     * @returns {void}
+     */
     stop() {
         this.running = false;
         cancelAnimationFrame(this.frameId);
         this.keyboard.reset();
     }
 
-    /** Pauses gameplay while a modal is open. */
+    /**
+     * Pauses gameplay while a modal is open.
+     * @returns {void}
+     */
     pause() {
         if (!this.running || this.finished) return;
         this.paused = true;
     }
 
-    /** Continues from the exact pre-dialog state. */
+    /**
+     * Continues from the exact pre-dialog state.
+     * @returns {void}
+     */
     resume() {
         if (!this.running || !this.paused) return;
         this.paused = false;
@@ -187,7 +260,10 @@ class World {
         this.frameId = requestAnimationFrame(this.loop);
     }
 
-    /** Draws the complete world and fixed HUD. */
+    /**
+     * Draws the complete world and fixed HUD.
+     * @returns {void}
+     */
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.ctx.save();
@@ -202,7 +278,10 @@ class World {
         this.drawHud();
     }
 
-    /** Draws readable health, coin and poison counters. */
+    /**
+     * Draws readable health, coin and poison counters.
+     * @returns {void}
+     */
     drawHud() {
         this.drawBar(24, 24, 190, this.character.health / 100, '#65e37a', 'Leben');
         this.drawCounter(235, 24, `${this.character.coins}`, 'Münzen');
@@ -211,7 +290,16 @@ class World {
         if (boss?.engaged) this.drawBar(430, 24, 260, boss.health / 120, '#ff765c', 'Wal');
     }
 
-    /** Draws a labeled status bar. */
+    /**
+     * Draws a labeled status bar.
+     * @param {number} x Horizontal position.
+     * @param {number} y Vertical position.
+     * @param {number} width Bar width.
+     * @param {number} value Normalized fill value.
+     * @param {string} color Fill color.
+     * @param {string} label Display label.
+     * @returns {void}
+     */
     drawBar(x, y, width, value, color, label) {
         this.drawHudPanel(x, y, width + 16, 52);
         this.ctx.fillStyle = '#102f3a';
@@ -223,7 +311,14 @@ class World {
         this.ctx.fillText(label, x + 8, y + 19);
     }
 
-    /** Draws a compact counter in the same HUD style. */
+    /**
+     * Draws a compact counter in the same HUD style.
+     * @param {number} x Horizontal position.
+     * @param {number} y Vertical position.
+     * @param {string} value Display value.
+     * @param {string} label Display label.
+     * @returns {void}
+     */
     drawCounter(x, y, value, label) {
         this.drawHudPanel(x, y, 84, 52);
         this.ctx.font = '13px "Luckiest Guy"';
@@ -234,7 +329,14 @@ class World {
         this.ctx.fillText(value, x + 8, y + 41);
     }
 
-    /** Draws a translucent panel behind HUD content. */
+    /**
+     * Draws a translucent panel behind HUD content.
+     * @param {number} x Horizontal position.
+     * @param {number} y Vertical position.
+     * @param {number} width Panel width.
+     * @param {number} height Panel height.
+     * @returns {void}
+     */
     drawHudPanel(x, y, width, height) {
         this.ctx.fillStyle = '#001d30bb';
         this.ctx.fillRect(x, y, width, height);

@@ -1,3 +1,4 @@
+/** Controls Sharkie's movement, attacks, damage and animations. */
 class Character extends MovableObject {
     width = 150;
     height = 150;
@@ -39,13 +40,21 @@ class Character extends MovableObject {
         this.getRealFrame();
     }
 
-    /** Returns all animation paths that need preloading. */
+    /**
+     * Returns all animation paths that need preloading.
+     * @returns {string[][]} Character animation sets.
+     */
     animationSets() {
         return [this.IDLE_IMGS, this.SLEEP_IMGS, this.SWIM_IMGS, this.HURT_IMGS,
             this.DEAD_IMGS, this.FIN_IMGS, this.BUBBLE_IMGS];
     }
 
-    /** Updates movement, attack state and animation. */
+    /**
+     * Updates movement, attack state and animation.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @param {Keyboard} keyboard Current control state.
+     * @returns {void}
+     */
     update(elapsed, keyboard) {
         if (this.isDead()) return this.updateDeath(elapsed);
         const moved = this.updateMovement(elapsed, keyboard);
@@ -53,7 +62,12 @@ class Character extends MovableObject {
         this.updateAnimation(elapsed);
     }
 
-    /** Applies keyboard movement inside the level bounds. */
+    /**
+     * Applies keyboard movement inside the level bounds.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @param {Keyboard} keyboard Current control state.
+     * @returns {boolean} Whether Sharkie moved.
+     */
     updateMovement(elapsed, keyboard) {
         let moved = false;
         if (keyboard.RIGHT) moved = this.moveHorizontal(elapsed, 1) || moved;
@@ -63,20 +77,34 @@ class Character extends MovableObject {
         return moved;
     }
 
-    /** Moves horizontally and flips the sprite appropriately. */
+    /**
+     * Moves horizontally and flips the sprite appropriately.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @param {number} direction Horizontal direction, either -1 or 1.
+     * @returns {boolean} Whether the position changed.
+     */
     moveHorizontal(elapsed, direction) {
         const nextX = Math.max(70, Math.min(6250, this.x + this.speed * elapsed * direction));
         this.oppositeDirection = direction < 0;
         return this.x !== (this.x = nextX);
     }
 
-    /** Moves vertically within the visible water. */
+    /**
+     * Moves vertically within the visible water.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @param {number} direction Vertical direction, either -1 or 1.
+     * @returns {boolean} Whether the position changed.
+     */
     moveVertical(elapsed, direction) {
         const nextY = Math.max(-35, Math.min(320, this.y + this.speed * elapsed * direction));
         return this.y !== (this.y = nextY);
     }
 
-    /** Selects hurt, attack, sleep, idle or swim animation. */
+    /**
+     * Selects hurt, attack, sleep, idle or swim animation.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @returns {void}
+     */
     updateAnimation(elapsed) {
         const attackImages = this.attackType === 'fin' ? this.FIN_IMGS : this.BUBBLE_IMGS;
         if (this.attackUntil > performance.now()) {
@@ -92,7 +120,11 @@ class Character extends MovableObject {
         }
     }
 
-    /** Advances and then freezes the death animation on its final frame. */
+    /**
+     * Advances and then freezes the death animation on its final frame.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @returns {void}
+     */
     updateDeath(elapsed) {
         this.deathTime += elapsed;
         if (this.currentImg < this.DEAD_IMGS.length - 1) {
@@ -102,14 +134,22 @@ class Character extends MovableObject {
         }
     }
 
-    /** Starts one of Sharkie's short attack animations. */
+    /**
+     * Starts one of Sharkie's short attack animations.
+     * @param {'bubble'|'fin'} type Attack animation to play.
+     * @returns {void}
+     */
     attack(type) {
         this.attackType = type;
         this.attackUntil = performance.now() + 450;
         this.idleSince = performance.now();
     }
 
-    /** Applies damage and restarts the full death animation when fatal. */
+    /**
+     * Applies damage and restarts the full death animation when fatal.
+     * @param {number} damage Damage to subtract.
+     * @returns {void}
+     */
     hit(damage) {
         super.hit(damage);
         if (this.isDead()) {
@@ -118,12 +158,18 @@ class Character extends MovableObject {
         }
     }
 
-    /** Collects a coin without changing Sharkie's health. */
+    /**
+     * Collects a coin without changing Sharkie's health.
+     * @returns {void}
+     */
     collectCoin() {
         this.coins += 1;
     }
 
-    /** Collects poison ammunition up to the HUD capacity. */
+    /**
+     * Collects poison ammunition up to the HUD capacity.
+     * @returns {void}
+     */
     collectPoison() {
         this.poisonCollected = Math.min(5, this.poisonCollected + 1);
     }

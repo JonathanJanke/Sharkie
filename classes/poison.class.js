@@ -1,3 +1,4 @@
+/** Animated poison bottle that supplies enhanced attacks. */
 class Poison extends MovableObject {
     width = 60;
     height = 80;
@@ -5,7 +6,11 @@ class Poison extends MovableObject {
     IMAGES = Array.from({ length: 8 }, (_, index) =>
         `./assets/img/4. Marcadores/Posión/Animada/${index + 1}.png`);
 
-    /** Places an animated poison bottle. */
+    /**
+     * Places an animated poison bottle.
+     * @param {number} x Horizontal position.
+     * @param {number} y Vertical position.
+     */
     constructor(x, y) {
         super();
         this.x = x;
@@ -14,7 +19,11 @@ class Poison extends MovableObject {
         this.loadImgs(this.IMAGES);
     }
 
-    /** Advances the bottle animation. */
+    /**
+     * Advances the bottle animation.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @returns {void}
+     */
     update(elapsed) {
         this.playAnimation(this.IMAGES, elapsed, 7);
     }

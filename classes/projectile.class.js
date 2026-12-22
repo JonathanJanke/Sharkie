@@ -1,3 +1,4 @@
+/** Normal bubble projectile fired by Sharkie. */
 class Projectile extends MovableObject {
     width = 40;
     height = 40;
@@ -6,7 +7,12 @@ class Projectile extends MovableObject {
     speed = 470;
     offset = { top: 9, right: 9, bottom: 12, left: 9 };
 
-    /** Creates a normal bubble in Sharkie's facing direction. */
+    /**
+     * Creates a normal bubble in Sharkie's facing direction.
+     * @param {number} x Horizontal spawn position.
+     * @param {number} y Vertical spawn position.
+     * @param {number} [direction=1] Travel direction, either -1 or 1.
+     */
     constructor(x, y, direction = 1) {
         super();
         this.direction = direction;
@@ -15,13 +21,21 @@ class Projectile extends MovableObject {
         this.loadImg('./assets/img/1.Sharkie/4.Attack/Bubble trap/Bubble.png');
     }
 
-    /** Moves the bubble and expires it outside the playable level. */
+    /**
+     * Moves the bubble and expires it outside the playable level.
+     * @param {number} elapsed Seconds since the previous frame.
+     * @returns {void}
+     */
     update(elapsed) {
         this.x += this.speed * this.direction * elapsed;
         if (this.x < 0 || this.x > 6900) this.active = false;
     }
 
-    /** Draws the bubble immediately, even before its image finishes loading. */
+    /**
+     * Draws the bubble immediately, even before its image finishes loading.
+     * @param {CanvasRenderingContext2D} ctx Canvas rendering context.
+     * @returns {void}
+     */
     draw(ctx) {
         if (this.img?.complete && this.img.naturalWidth) return super.draw(ctx);
         ctx.save();
