@@ -59,6 +59,7 @@ class World {
         this.checkCollisions();
         this.checkEndState();
         this.updateCamera();
+        this.updateBossCombatState();
     }
 
     /**
@@ -142,11 +143,21 @@ class World {
     checkProjectileHit(projectile) {
         if (!projectile.active) return;
         const enemy = this.level.enemies.find((target) =>
-            !target.isDead() && projectile.isColliding(target));
+            !target.isDead() && this.canEnemyTakeDamage(target) &&
+            projectile.isColliding(target));
         if (!enemy) return;
         enemy.hit(projectile.damage);
         projectile.active = false;
         this.audio.effect('hit');
+    }
+
+    /**
+     * Allows boss damage only after the boss entered the visible area.
+     * @param {Enemy} enemy Candidate projectile target.
+     * @returns {boolean} Whether the enemy can take projectile damage.
+     */
+    canEnemyTakeDamage(enemy) {
+        return !(enemy instanceof Boss) || enemy.engaged;
     }
 
     /**
@@ -206,6 +217,15 @@ class World {
      */
     updateCamera() {
         this.cameraX = Math.max(-5580, Math.min(0, -this.character.x + 100));
+    }
+
+    /**
+     * Synchronizes boss visibility with its hittable combat state.
+     * @returns {void}
+     */
+    updateBossCombatState() {
+        const boss = this.level.enemies.find((enemy) => enemy instanceof Boss);
+        boss?.updateCombatState(-this.cameraX, this.canvas.width);
     }
 
     /**

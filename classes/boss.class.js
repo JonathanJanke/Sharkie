@@ -44,9 +44,21 @@ class Boss extends Enemy {
      */
     update(elapsed, character) {
         if (this.isDead()) return this.updateDeath(elapsed);
-        this.engaged = true;
         this.followCharacter(elapsed, character);
         this.updateAnimation(elapsed);
+    }
+
+    /**
+     * Activates combat only while the boss overlaps the visible viewport.
+     * @param {number} viewportLeft Left world coordinate of the camera.
+     * @param {number} viewportWidth Visible world width.
+     * @returns {boolean} Whether the boss can currently take damage.
+     */
+    updateCombatState(viewportLeft, viewportWidth) {
+        this.getRealFrame();
+        this.engaged = this.rX + this.rW > viewportLeft &&
+            this.rX < viewportLeft + viewportWidth;
+        return this.engaged;
     }
 
     /**
