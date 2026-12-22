@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -24,6 +25,7 @@
     <script defer src="classes/world.class.js"></script>
     <script defer src="script.js"></script>
 </head>
+
 <body>
     <main class="game-shell" id="game-shell">
         <header class="toolbar">
@@ -34,7 +36,8 @@
             <nav class="toolbar-actions" aria-label="Spielaktionen">
                 <button class="icon-button" id="help-button" type="button" aria-label="Spielanleitung öffnen">?</button>
                 <button class="icon-button" id="mute-button" type="button" aria-label="Ton stummschalten">♪</button>
-                <button class="icon-button fullscreen-button" id="fullscreen-button" type="button" aria-label="Vollbild öffnen">⛶</button>
+                <button class="icon-button fullscreen-button" id="fullscreen-button" type="button"
+                    aria-label="Vollbild öffnen">⛶</button>
             </nav>
         </header>
 
@@ -44,7 +47,8 @@
             <section class="screen start-screen" id="start-screen">
                 <p class="eyebrow">Ein Unterwasser-Abenteuer</p>
                 <h1>Sharkie</h1>
-                <p class="intro">Rette den Ozean vor dem mächtigen Wal. Sammle Energie, weiche Quallen und Kugelfischen aus und besiege den Endboss.</p>
+                <p class="intro">Rette den Ozean vor dem mächtigen Wal. Sammle Energie, weiche Quallen und Kugelfischen
+                    aus und besiege den Endboss.</p>
                 <div class="screen-actions">
                     <button class="primary-button" id="start-button" type="button">Spiel starten</button>
                     <button class="secondary-button" id="instructions-button" type="button">Wie wird gespielt?</button>
@@ -64,14 +68,20 @@
             <div class="mobile-controls" id="mobile-controls" aria-label="Touch-Steuerung">
                 <div class="control-pad">
                     <button class="touch-button up" data-control="UP" type="button" aria-label="Nach oben">▲</button>
-                    <button class="touch-button left" data-control="LEFT" type="button" aria-label="Nach links">◀</button>
-                    <button class="touch-button down" data-control="DOWN" type="button" aria-label="Nach unten">▼</button>
-                    <button class="touch-button right" data-control="RIGHT" type="button" aria-label="Nach rechts">▶</button>
+                    <button class="touch-button left" data-control="LEFT" type="button"
+                        aria-label="Nach links">◀</button>
+                    <button class="touch-button down" data-control="DOWN" type="button"
+                        aria-label="Nach unten">▼</button>
+                    <button class="touch-button right" data-control="RIGHT" type="button"
+                        aria-label="Nach rechts">▶</button>
                 </div>
                 <div class="attack-pad">
-                    <button class="touch-button action bubble" data-control="Q" type="button" aria-label="Blubberblase">○</button>
-                    <button class="touch-button action poison" data-control="E" type="button" aria-label="Giftblase">●</button>
-                    <button class="touch-button action fin" data-control="SPACE" type="button" aria-label="Schwanzflosse">✦</button>
+                    <button class="touch-button action bubble" data-control="Q" type="button"
+                        aria-label="Blubberblase">○</button>
+                    <button class="touch-button action poison" data-control="E" type="button"
+                        aria-label="Giftblase">●</button>
+                    <button class="touch-button action fin" data-control="SPACE" type="button"
+                        aria-label="Schwanzflosse">✦</button>
                 </div>
             </div>
         </section>
@@ -92,14 +102,16 @@
         <button class="dialog-close" type="button" data-close-dialog aria-label="Dialog schließen">×</button>
         <p class="eyebrow">Die Mission</p>
         <h2>So steuerst du Sharkie</h2>
-        <p>Der Wal bedroht den Ozean. Schwimme nach rechts, sammle Münzen und grüne Blubberblasen und halte Sharkie mit Lebensenergie fit.</p>
+        <p>Der Wal bedroht den Ozean. Schwimme nach rechts, sammle Münzen und grüne Blubberblasen und halte Sharkie mit
+            Lebensenergie fit.</p>
         <div class="instructions-grid">
             <span><kbd>W A S D</kbd></span><strong>Schwimmen</strong>
             <span><kbd>Q</kbd></span><strong>Blubberblase</strong>
             <span><kbd>E</kbd></span><strong>Giftblase (Boss)</strong>
             <span><kbd>Leertaste</kbd></span><strong>Schwanzflossen-Schlag</strong>
         </div>
-        <p class="dialog-tip">Der Schwanzflossen-Schlag besiegt nahe Gegner. Giftblasen werden aus den grünen Flaschen erzeugt und richten am Wal besonders großen Schaden an.</p>
+        <p class="dialog-tip">Der Schwanzflossen-Schlag besiegt nahe Gegner. Giftblasen werden aus den grünen Flaschen
+            erzeugt und richten am Wal besonders großen Schaden an.</p>
     </dialog>
 
     <dialog class="info-dialog" id="imprint-dialog">
@@ -107,9 +119,12 @@
         <p class="eyebrow">Projektinformation</p>
         <h2>Impressum & Hinweise</h2>
         <p><strong>Anbieter:</strong> Jonathan Janke.</p>
-        <p><strong>Art des Projekts:</strong> Nicht-kommerzielles Sharkie-Übungsprojekt der Developer Akademie.</p>
-        <p><strong>Kontakt und Anschrift:</strong> Nicht angegeben.</p>
-        <p>Grafiken und Schriftarten stammen aus dem bereitgestellten Sharkie-Projektmaterial. Das Spiel verfolgt keinen kommerziellen Zweck.</p>
+        <p><strong>Art des Projekts:</strong> Nicht-kommerzielles Übungsprojekt innerhalb der Weiterbildung.</p>
+        <p><strong>Kontakt und Anschrift:</strong><br> Email: info@jonathan-janke.de <br> Anschrift: Süderstraße 18,
+            25715 Eddelak</p>
+        <p>Grafiken und Schriftarten stammen aus dem bereitgestellten Sharkie-Projektmaterial. Das Spiel verfolgt keinen
+            kommerziellen Zweck.</p>
     </dialog>
 </body>
+
 </html>
